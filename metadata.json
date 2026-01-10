@@ -1,0 +1,5 @@
+{
+  "name": "Community Blood Donation System",
+  "description": "A real-time platform connecting blood donors with patients and hospitals, enabling emergency SMS alerts.",
+  "requestFramePermissions": []
+}
