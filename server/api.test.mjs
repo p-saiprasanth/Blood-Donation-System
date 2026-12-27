@@ -1,0 +1,42 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { once } from 'node:events';
+import { createDemoServer, createDemoModel, CITIES, HOSPITALS } from './api.mjs';
+
+test('exact label matching is synthetic and never sends notifications', () => {
+  const model = createDemoModel();
+  const request = { bloodGroup:'A+', city:CITIES[0], hospital:HOSPITALS[0] };
+  assert.equal(model.request(request).matchCount, 1);
+  model.register({ bloodGroup:'A+', city:CITIES[0] });
+  const result = model.request(request);
+  assert.equal(result.matchCount, 2);
+  assert.equal(result.mode, 'simulation');
+  assert.equal(result.notified, 0);
+  assert.equal(model.request({ ...request, bloodGroup:'AB-' }).matchCount, 0);
+  assert.throws(() => model.register({ bloodGroup:'invalid', city:CITIES[0] }));
+  assert.throws(() => model.register({ bloodGroup:'A+', city:'real city' }));
+  assert.throws(() => model.register({ bloodGroup:'A+', city:CITIES[0], phoneNumber:'do not collect' }));
+});
+test('HTTP health/options/list/register/request error cases and static entry', async t => {
+  const server = createDemoServer({ assets:{ '/': { type:'text/html', body:'<h1>Demo</h1>' } } }).listen(0,'127.0.0.1');
+  await once(server,'listening');
+  t.after(() => { server.close(); });
+  const base = 'http://127.0.0.1:' + server.address().port;
+  const post = (path, data) => fetch(base+path, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data) });
+  assert.equal((await (await fetch(base+'/api/health')).json()).mode, 'simulation');
+  assert.equal((await (await fetch(base+'/api/options')).json()).bloodGroups.length, 8);
+  assert.equal((await (await fetch(base+'/api/donors')).json()).donors.length, 4);
+  assert.equal((await post('/api/donors',{ bloodGroup:'O+',city:CITIES[1] })).status,201);
+  assert.equal((await (await fetch(base+'/api/donors')).json()).donors.length, 5);
+  const result = await (await post('/api/requests',{ bloodGroup:'O+',city:CITIES[1],hospital:HOSPITALS[1] })).json();
+  assert.equal(result.matchCount,1);
+  assert.equal(result.notified,0);
+  assert.equal((await post('/api/requests',{ bloodGroup:'X',city:CITIES[0],hospital:HOSPITALS[0] })).status,400);
+  assert.equal((await post('/api/donors',{ bloodGroup:'A+',city:CITIES[0],phone:'not collected' })).status,400);
+  assert.equal((await fetch(base+'/api/donors',{ method:'POST', body:'not json' })).status,415);
+  assert.equal((await fetch(base+'/missing')).status,404);
+  const page = await fetch(base+'/');
+  assert.equal(page.status,200);
+  assert.match(page.headers.get('Content-Security-Policy'), /default-src 'self'/);
+  assert.match(await page.text(), /Demo/);
+});

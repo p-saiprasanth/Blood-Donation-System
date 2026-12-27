@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Community Blood Donation | Educational Simulation</title>
+  <link rel="stylesheet" href="/demo.css">
+  <script type="module" src="/demo.js"></script>
+</head>
+<body>
+  <header class="header"><div class="shell"><span class="brand">Community Blood Donation</span><span class="pill">LOCAL EDUCATIONAL DEMO</span></div></header>
+  <main class="shell">
+    <section class="intro"><h1>Practice a donation coordination workflow</h1>
+      <p>This classroom simulation uses fictional donor records and fictional locations. It does not provide medical advice, evaluate donor eligibility or notify anyone.</p>
+      <strong>For a real medical emergency, contact your local emergency services or healthcare provider.</strong>
+    </section>
+    <section class="grid">
+      <article class="card"><h2>Register fictional donor</h2><p>A synthetic display name will be generated. No personal details are collected.</p>
+        <form id="register">
+          <label>Blood group label<select name="bloodGroup" required></select></label>
+          <label>Fictional city<select name="city" required></select></label>
+          <button type="submit">Add demo donor</button>
+        </form><p id="register-status" role="status" aria-live="polite"></p></article>
+      <article class="card"><h2>Simulate a request</h2><p>The exercise counts exact label matches. It does not establish medical compatibility or availability.</p>
+        <form id="request">
+          <label>Blood group label<select name="bloodGroup" required></select></label>
+          <label>Fictional city<select name="city" required></select></label>
+          <label>Fictional hospital<select name="hospital" required></select></label>
+          <button type="submit">Run request simulation</button>
+        </form><p id="request-status" role="status" aria-live="polite"></p></article>
+      <article class="card full"><h2>Fictional donor directory</h2><p id="directory-status" role="status"></p>
+        <div class="table-scroll"><table><thead><tr><th>Record</th><th>Sample name</th><th>Blood group label</th><th>City</th></tr></thead><tbody id="donors"></tbody></table></div></article>
+    </section>
+    <p class="foot">Synthetic in-memory records reset when the server restarts. No real contact information or external communication.</p>
+  </main>
+</body></html>

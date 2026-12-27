@@ -1,36 +1,53 @@
 # Community Blood Donation System
 
-An early-stage React and TypeScript web application prototype for community blood donation coordination. Its intended workflow is donor registration, donor listing and requests for emergency blood donation.
+An educational web prototype for practicing donation coordination workflows. All data is **fictional**. The demo does not contact donors, assess medical compatibility or eligibility, guarantee availability, or provide emergency medical assistance. For an actual emergency, contact local emergency services or a healthcare professional.
 
-## Current implementation
+## Quick start: standalone local demo
 
-- React Router routes for a home page, donor registration, emergency request and donor listing.
-- TypeScript models for donors, blood groups and notifications.
-- An emergency request form accepting blood group, city and hospital, with pending, success, error and cancellation states.
-- The form expects a separate API that receives a request and returns matching donor notification results.
+Requires Node.js 20 or newer. The standalone interface and API use Node's built-in modules and require **no npm dependency installation, database, network service or credentials**.
 
-## Repository layout
+```bash
+npm run demo
+```
 
-| File | Purpose |
-| --- | --- |
-| `App.tsx` | Application routes and notification state |
-| `EmergencyRequestForm.tsx` | Emergency request form and request logic |
-| `types.ts`, `constants.ts` | Shared types and configuration |
-| `vite.config.ts`, `package.json` | Vite build and application dependencies |
+Open http://127.0.0.1:3001. The server listens only on loopback by default; stop it with Ctrl+C.
 
-## Development
+- Seed four fictional records; register new synthetic donors without entering personal details.
+- Browse the fictional directory.
+- Simulate an exact blood-group-label and city match against fictional records. A count is not an assessment of real compatibility or availability; the API returns `notified: 0` on every simulation.
+- Records are in memory, limited to 100, and reset at server restart.
 
-Use Node.js and npm. Install dependencies using the committed lockfile:
+### Tests
+
+```bash
+npm test
+```
+
+The Node tests cover model logic, input/schema validation, the HTTP API, error returns, and a static page response. They run locally without any package installation.
+
+## React/TypeScript variant
+
+The React interface implements the same local API workflow with hash-based navigation. Install the existing project dependencies using the committed lockfile:
 
 ```bash
 npm ci
-npm run dev
 ```
 
-The Vite configuration specifies port 3000.
+Run `npm run api` in one terminal, then `npm run dev` in another. Open http://127.0.0.1:3000. Vite proxies `/api` to the loopback server. Run `npm run typecheck` and `npm run build` with dependencies installed.
 
-**Development status:** this checkout is incomplete. Several components imported by the application are not present in the repository, and the expected emergency notification API server is not included. A successful end-to-end build, donor matching or message delivery cannot currently be guaranteed. Restore these components and the API before attempting full integration testing.
+**Verification:** The dependency-free model and HTTP tests were run with Node.js 24. The React implementation's missing component files and incorrect imports were restored. React dependency installation, full TypeScript compilation and the Vite build still need verification where the existing npm dependencies are available. No claim of a production-ready application or live emergency delivery is made.
+
+## Layout
+
+| File | Purpose |
+| --- | --- |
+| `App.tsx`, `components/`, `EmergencyRequestForm.tsx` | React navigation, home, fictional registration, directory, simulation |
+| `api.ts`, `types.ts`, `constants.ts` | React API client, model types and blood group labels |
+| `server/api.mjs` | Local in-memory simulation and HTTP JSON endpoints |
+| `server/start.mjs` | Loopback HTTP server and standalone static UI |
+| `server/api.test.mjs` | Node built-in unit and HTTP integration tests |
+| `demo/` | Dependency-free HTML, CSS and JavaScript interface |
 
 ## Privacy and safety
 
-Use fictional donor data only. This is an educational prototype, not an operational emergency medical service. Real donor contact information must be protected, and API credentials should be stored securely on the server rather than exposed to browser code or source control.
+No real donor names, phone numbers, patient data or credentials are requested. The API rejects unrecognized fields and limits accepted inputs to fictional enumerations. There is no Twilio/SMS, external AI provider, or messaging integration. The Vite configuration no longer injects API keys into browser code. Existing tracked configuration is not needed for this demo; never put actual secrets into public source control. Rotate any active credential that was previously committed. This local simulation is **not suitable for public deployment or medical operations**.

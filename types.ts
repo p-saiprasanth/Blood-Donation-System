@@ -13,7 +13,6 @@ export interface Donor {
   id: string;
   fullName: string;
   bloodGroup: BloodGroup;
-  phoneNumber: string;
   city: string;
 }
 
