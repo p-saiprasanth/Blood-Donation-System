@@ -49,7 +49,7 @@ export function createDemoModel() {
       return { id: 'R' + String(++requests).padStart(3,'0'), hospital,
         matchCount: matches.length, mode: 'simulation', notified: 0,
         message: matches.length
-          ? 'Found ' + matches.length + ' fictional records with the exact selected labels. No one was contacted.'
+          ? 'Found ' + matches.length + (matches.length === 1 ? ' fictional record' : ' fictional records') + ' with the exact selected labels. No one was contacted.'
           : 'No fictional records match these exact labels. No one was contacted.' };
     }
   };

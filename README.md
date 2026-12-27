@@ -35,7 +35,17 @@ npm ci
 
 Run `npm run api` in one terminal, then `npm run dev` in another. Open http://127.0.0.1:3000. Vite proxies `/api` to the loopback server. Run `npm run typecheck` and `npm run build` with dependencies installed.
 
-**Verification:** The dependency-free model and HTTP tests were run with Node.js 24. The React implementation's missing component files and incorrect imports were restored. React dependency installation, full TypeScript compilation and the Vite build still need verification where the existing npm dependencies are available. No claim of a production-ready application or live emergency delivery is made.
+**Verification:** On Node.js 24, `npm ci`, `npm test` (2/2), `npm run typecheck`, and `npm run build` succeeded. A headless Chromium smoke test exercised both the standalone and production React interfaces: fictional registration, directory refresh, and exact-label request simulation. No claim of a production-ready application or live emergency delivery is made.
+
+### Optional browser smoke test
+
+With Python and Playwright installed, run `python -m playwright install chromium` (unless using an existing Chromium executable), then after `npm ci` and `npm run build`:
+
+```bash
+python tests/browser_smoke.py
+```
+
+The test starts temporary loopback servers, checks both interfaces, and stops them on completion. Set `CHROMIUM_PATH` to use a preinstalled Chromium executable. In a disposable restricted test container only, `CHROMIUM_NO_SANDBOX=1` can be used if the Chromium sandbox is unavailable. Stop any other server on port 3001 before testing.
 
 ## Layout
 
@@ -47,6 +57,7 @@ Run `npm run api` in one terminal, then `npm run dev` in another. Open http://12
 | `server/start.mjs` | Loopback HTTP server and standalone static UI |
 | `server/api.test.mjs` | Node built-in unit and HTTP integration tests |
 | `demo/` | Dependency-free HTML, CSS and JavaScript interface |
+| `tests/browser_smoke.py` | Optional Playwright UI smoke test for both interfaces |
 
 ## Privacy and safety
 

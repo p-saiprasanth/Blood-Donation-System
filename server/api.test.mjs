@@ -30,6 +30,7 @@ test('HTTP health/options/list/register/request error cases and static entry', a
   assert.equal((await (await fetch(base+'/api/donors')).json()).donors.length, 5);
   const result = await (await post('/api/requests',{ bloodGroup:'O+',city:CITIES[1],hospital:HOSPITALS[1] })).json();
   assert.equal(result.matchCount,1);
+  assert.match(result.message,/Found 1 fictional record with/);
   assert.equal(result.notified,0);
   assert.equal((await post('/api/requests',{ bloodGroup:'X',city:CITIES[0],hospital:HOSPITALS[0] })).status,400);
   assert.equal((await post('/api/donors',{ bloodGroup:'A+',city:CITIES[0],phone:'not collected' })).status,400);
