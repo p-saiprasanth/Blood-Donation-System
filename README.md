@@ -1,20 +1,36 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Community Blood Donation System
 
-# Run and deploy your AI Studio app
+An early-stage React and TypeScript web application prototype for community blood donation coordination. Its intended workflow is donor registration, donor listing and requests for emergency blood donation.
 
-This contains everything you need to run your app locally.
+## Current implementation
 
-View your app in AI Studio: https://ai.studio/apps/drive/1ZlRlqRek64c_hbNZhxMD2BIJRixH52eo
+- React Router routes for a home page, donor registration, emergency request and donor listing.
+- TypeScript models for donors, blood groups and notifications.
+- An emergency request form accepting blood group, city and hospital, with pending, success, error and cancellation states.
+- The form expects a separate API that receives a request and returns matching donor notification results.
 
-## Run Locally
+## Repository layout
 
-**Prerequisites:**  Node.js
+| File | Purpose |
+| --- | --- |
+| `App.tsx` | Application routes and notification state |
+| `EmergencyRequestForm.tsx` | Emergency request form and request logic |
+| `types.ts`, `constants.ts` | Shared types and configuration |
+| `vite.config.ts`, `package.json` | Vite build and application dependencies |
 
+## Development
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+Use Node.js and npm. Install dependencies using the committed lockfile:
+
+```bash
+npm ci
+npm run dev
+```
+
+The Vite configuration specifies port 3000.
+
+**Development status:** this checkout is incomplete. Several components imported by the application are not present in the repository, and the expected emergency notification API server is not included. A successful end-to-end build, donor matching or message delivery cannot currently be guaranteed. Restore these components and the API before attempting full integration testing.
+
+## Privacy and safety
+
+Use fictional donor data only. This is an educational prototype, not an operational emergency medical service. Real donor contact information must be protected, and API credentials should be stored securely on the server rather than exposed to browser code or source control.
